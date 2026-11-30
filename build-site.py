@@ -6,6 +6,7 @@ DOMAIN = "https://innerwarrior.app"
 EMAIL = "hello@innerwarrior.app"
 CO = "Holistic Zone Pty Ltd"
 UPDATED = "30 November 2026"
+GSV = '<meta name="google-site-verification" content="DL-kONFa9h_Uyso3nr-1oJui4wGsS5x409KgvGO_4xs" />\n'
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("support.html", "Support"),
        ("privacy.html", "Privacy"), ("terms.html", "Terms"), ("contact.html", "Contact")]
@@ -22,7 +23,7 @@ def page(fname, title, desc, body):
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}{path}">
-<meta name="theme-color" content="#ffffff">
+{GSV if fname == "index.html" else ""}<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inner Warrior">
 <meta property="og:title" content="{full_title}">
