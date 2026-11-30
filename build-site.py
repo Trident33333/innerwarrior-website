@@ -348,7 +348,7 @@ page("404.html", "Page not found", "This page could not be found.", """
 <div class="wrap narrow prose"><div class="btns"><a class="btn go" href="/">Back to home</a><a class="btn" href="/support.html">Support</a></div></div>
 """)
 
-with open(os.path.join(OUT, "CNAME"), "w") as f: f.write("innerwarrior.app\n")
+with open(os.path.join(OUT, "CNAME"), "w") as f: f.write("innerwarrior.app")
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 with open(os.path.join(OUT, "robots.txt"), "w") as f: f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 urls = ["/", "/about.html", "/support.html", "/contact.html", "/privacy.html", "/terms.html"]
