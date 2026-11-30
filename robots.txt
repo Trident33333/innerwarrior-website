@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://innerwarrior.app/sitemap.xml
