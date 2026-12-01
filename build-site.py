@@ -5,7 +5,7 @@ OUT = sys.argv[1]
 DOMAIN = "https://innerwarrior.app"
 EMAIL = "hello@innerwarrior.app"
 CO = "Holistic Zone Pty Ltd"
-UPDATED = "30 November 2026"
+UPDATED = "1 December 2026"
 GSV = '<meta name="google-site-verification" content="DL-kONFa9h_Uyso3nr-1oJui4wGsS5x409KgvGO_4xs" />\n'
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("support.html", "Support"),
@@ -88,7 +88,7 @@ home = f"""
   <h2 class="center">Small rituals. Steady strength.</h2>
   <p class="sub center">Some days you feel charged. Some days you feel flat. Inner Warrior meets you where you are, with a short routine chosen for how you feel right now.</p>
   <div class="grid g3">
-    <div class="card">{icon('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/>')}<h3>Find the point</h3><p>Clear body maps, finger-width directions and an optional camera guide show you exactly where each point is. The camera runs on your phone and nothing is recorded.</p></div>
+    <div class="card">{icon('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/>')}<h3>Find the point</h3><p>Clear body maps, finger-width directions and a guiding animation show you exactly where each point is, and the Sage talks you through it.</p></div>
     <div class="card">{icon('<path d="M3 12h4l2-5 4 10 2-5h6"/>')}<h3>Tap and breathe</h3><p>Each 30-second Warrior Cycle pairs gentle fingertip tapping with a slow breathing rhythm, counted out by the Sage's voice.</p></div>
     <div class="card">{icon('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>')}<h3>Grow every day</h3><p>Practice days and Warrior Cycles move you up the ranks, from Seeker to Master, with a secret level waiting for those who keep going.</p></div>
   </div>
@@ -132,14 +132,14 @@ home = f"""
 <section class="band"><div class="wrap">
   <h2 class="center">What's included</h2>
   <div class="grid g2" style="margin-top:28px">
-    <div class="card"><h3>Free</h3><p>Daily rituals for calm and energy, body maps and press animations, a point story each day, 7-day challenges, three tries of the camera point finder, and the full avatar journey to Master.</p></div>
-    <div class="card"><h3>Inner Warrior Premium</h3><p>Every routine, including those for your element, every point story, unlimited camera guidance, 7 and 30-day challenges with streaks, full progress history and the secret level. Offered as an optional monthly or yearly subscription through the app store.</p></div>
+    <div class="card"><h3>Free</h3><p>Daily rituals for calm and energy, body maps and press animations, a point story each day, 7-day challenges, and the full avatar journey to Master.</p></div>
+    <div class="card"><h3>Inner Warrior Premium</h3><p>Every routine, including those for your element, every point story, 7 and 30-day challenges with streaks, full progress history and the secret level. Offered as an optional monthly or yearly subscription through the app store.</p></div>
   </div>
 </div></section>
 
 <section class="band alt"><div class="wrap narrow center">
   <h2>Private by design</h2>
-  <p class="sub">Your check-ins, reflections and progress stay on your phone. The camera point finder works on your device and never records or uploads video. Reminders and emails are opt-in only.</p>
+  <p class="sub">Your check-ins, reflections and progress stay on your phone. Reminders are opt-in and set up on your phone. No account is needed.</p>
   <div class="btns" style="justify-content:center"><a class="btn" href="/privacy.html">Read our privacy policy</a></div>
   <p class="note" style="margin-top:32px;text-align:left">Inner Warrior offers general wellbeing information based on traditional Chinese practice. It is not medical advice and does not diagnose or treat any condition. Some points are traditionally avoided in pregnancy, and the app's Safety check can lock them for you. See our <a href="/support.html#safety">safety notes</a>.</p>
 </div></section>
@@ -181,10 +181,10 @@ page("about.html", "About us", "Holistic Zone Pty Ltd is the Australian company 
 # ---------------- SUPPORT ----------------
 faq = [
  ("What is Inner Warrior?", "A mobile app with short daily rituals that combine traditional Chinese acupressure points, gentle fingertip tapping and slow breathing. The Sage guides you through each step by voice."),
- ("Do I need any experience?", "No. Each point comes with a body map, finger-width directions and a short animation. You can also use the optional camera guide, which shows a ring on the spot and chimes when your fingertip is there."),
+ ("Do I need any experience?", "No. Each point comes with a body map, finger-width directions and a short animation."),
  ("How long does a ritual take?", "Most routines are three points and take about four minutes. A single Warrior Cycle is around 30 seconds."),
  ("How do I tap?", "Use your index and middle fingertips together. Tap in a light, steady rhythm, about two taps a second, firm but comfortable and never hard enough to hurt. Breathe slowly and keep your shoulders soft."),
- ("Does the camera record me?", "No. The point finder runs entirely on your phone. Video is never recorded, stored or uploaded."),
+ ("Do I need an account?", "No. There is no sign-up. Your progress is kept in the app on your phone."),
  ("Where is my progress stored?", "On your phone. Your check-ins, ratings, reflections, avatar and progress are kept in the app on your device. Deleting the app removes them."),
  ("How do I cancel Premium?", "Premium subscriptions are managed by your app store. On iPhone, open Settings, tap your name, then Subscriptions. On Android, open the Google Play Store, tap your profile icon, then Payments and subscriptions, then Subscriptions. Cancelling stops the next renewal and you keep Premium until the end of the period you paid for."),
  ("How do I ask for a refund?", "Refunds for app store purchases are handled by Apple or Google under their policies. On iPhone, visit reportaproblem.apple.com. On Android, request it through Google Play. If you have trouble, email us and we will help."),
@@ -214,7 +214,7 @@ support = f"""
     <li>The area was recently injured or operated on.</li>
     <li>It hurts. Ease off or stop.</li>
   </ul>
-  <p>Children should practise with an adult. If you have a medical condition or take regular medication, check with your doctor first.</p>
+  <p>Inner Warrior is designed for adults 18 and over. If you have a medical condition or take regular medication, check with your doctor first.</p>
   <p class="note">Inner Warrior shares general wellbeing information based on traditional Chinese practice. It is not medical advice and does not diagnose, treat, cure or prevent any condition. If you're struggling, talk to your GP or a registered health professional. In an emergency in Australia, call 000. For crisis support, call Lifeline on 13 11 14.</p>
 </div>
 """
@@ -249,7 +249,7 @@ privacy = f"""
   <h2>The short version</h2>
   <ul>
     <li>Your practice history stays on your phone. We don't receive it.</li>
-    <li>The camera point finder never records or uploads video.</li>
+    <li>No account and no sign-up. The app doesn't use your camera, location or contacts.</li>
     <li>Reminders and emails are optional, and you can turn them off at any time.</li>
     <li>We never sell your personal information.</li>
   </ul>
@@ -257,18 +257,17 @@ privacy = f"""
   <h2>Kept on your phone only</h2>
   <ul>
     <li>Your check-ins, ratings, reflections, Warrior Cycles, avatar, element quiz result and Safety check answer are stored in the app on your phone. We don't receive them.</li>
-    <li>The camera point finder runs on your phone. Video is never recorded, stored or uploaded.</li>
-    <li>If you add a selfie to your avatar, it is saved only on your phone, in the app, and is never uploaded. You can remove it at any time.</li>
+    <li>If you match your avatar's colours from a photo, the photo is read on your phone and is never kept or uploaded.</li>
   </ul>
 
   <h2>Reminders</h2>
-  <p>If you turn on daily check-ins and allow notifications, we use OneSignal to deliver them. OneSignal receives a device token and a few settings: your reminder time, your time zone and the date you last practised. These are used only to send your reminders. Turning reminders off, or blocking notifications, stops them.</p>
+  <p>If you turn on daily check-ins, the reminders are scheduled by the app on your phone. No reminder details are sent to us or anyone else. Turning reminders off, or blocking notifications in your phone's settings, stops them.</p>
 
   <h2>Email</h2>
   <p>If you choose to receive our weekly note, we use MailerLite to send it. MailerLite receives your email address. Every email has a one-click unsubscribe link. If you email us directly, we use your address and message only to reply to you.</p>
 
   <h2>Payments</h2>
-  <p>If you subscribe to Inner Warrior Premium, payment is handled by Apple (App Store) or Google (Google Play). We never see or store your card details. We may receive confirmation that a subscription is active so we can unlock Premium features.</p>
+  <p>If you subscribe to Inner Warrior Premium, payment is handled by Apple (App Store) or Google (Google Play). We never see or store your card details. We use RevenueCat to check whether your subscription is active so the app can unlock Premium. RevenueCat receives an anonymous app ID and your store purchase records, but not your name, email or card details.</p>
 
   <h2>Health information</h2>
   <p>Your Safety check (pregnancy) answer stays on your phone and is never sent to us. Inner Warrior offers general wellbeing information only, not medical advice.</p>
@@ -277,16 +276,16 @@ privacy = f"""
   <p>This website does not use advertising or tracking cookies and does not ask you for personal information. Our hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability. Fonts are loaded from Google Fonts.</p>
 
   <h2>Who we share information with</h2>
-  <p>We share information only with the service providers named above (OneSignal, MailerLite, Apple and Google), and only so they can provide their service to you. Some of these providers store data outside Australia, including in the United States and the European Union. We may also disclose information if required by law. We never sell personal information.</p>
+  <p>We share information only with the service providers named above (Apple, Google, RevenueCat and, if you sign up for emails, MailerLite), and only so they can provide their service to you. Some of these providers store data outside Australia, including in the United States and the European Union. We may also disclose information if required by law. We never sell personal information.</p>
 
   <h2>Children</h2>
-  <p>Inner Warrior is not directed at children under 13, and we do not knowingly collect personal information from them. Children should practise with an adult.</p>
+  <p>Inner Warrior is designed for adults 18 and over. It is not directed at children, and we do not knowingly collect personal information from them.</p>
 
   <h2>Your choices and rights</h2>
   <ul>
     <li>Delete the app, or use Settings, then Start fresh, to remove everything stored on your phone.</li>
     <li>Unsubscribe from emails using the link in any email.</li>
-    <li>Ask us at any time to access, correct or delete your email address or reminder details.</li>
+    <li>Ask us at any time to access, correct or delete any information we hold about you.</li>
     <li>If you're unhappy with how we've handled your information, contact us first. You can also complain to the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a>.</li>
   </ul>
 
@@ -313,7 +312,7 @@ terms = f"""
 
   <h2>2. Using the app</h2>
   <ul>
-    <li>You must be at least 13 years old, and children should practise with an adult.</li>
+    <li>You must be at least 18 years old.</li>
     <li>Use the app only for personal, non-commercial purposes.</li>
     <li>Don't copy, modify, resell or reverse-engineer the app or its content.</li>
   </ul>
