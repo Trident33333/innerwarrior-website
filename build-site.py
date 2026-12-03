@@ -4,7 +4,8 @@ import os, sys
 OUT = sys.argv[1]
 DOMAIN = "https://innerwarrior.app"
 EMAIL = "hello@innerwarrior.app"
-CO = "Holistic Zone Pty Ltd"
+CO = "Holistic Zone Pty Ltd"   # legal company: named only in the small print (footer, legal lines, structured data legalName)
+ACN = "631 094 990"
 UPDATED = "3 December 2026"
 GSV = '<meta name="google-site-verification" content="DL-kONFa9h_Uyso3nr-1oJui4wGsS5x409KgvGO_4xs" />\n'
 
@@ -37,7 +38,7 @@ def page(fname, title, desc, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"{CO}","url":"{DOMAIN}","email":"{EMAIL}","logo":"{DOMAIN}/img/icon-512.png","address":{{"@type":"PostalAddress","addressCountry":"AU"}},"brand":{{"@type":"Brand","name":"Inner Warrior"}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Inner Warrior","legalName":"{CO}","url":"{DOMAIN}","email":"{EMAIL}","logo":"{DOMAIN}/img/icon-512.png","address":{{"@type":"PostalAddress","addressCountry":"AU"}},"brand":{{"@type":"Brand","name":"Inner Warrior"}}}}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -52,14 +53,14 @@ def page(fname, title, desc, body):
   <div class="fgrid">
     <div>
       <a class="brand" href="/" style="color:#fff"><img src="/img/icon-192.png" alt="" width="38" height="38">Inner Warrior</a>
-      <p style="margin-top:12px">Acupressure, breathing and tapping rituals, guided by the Sage. Made in Australia by {CO}.</p>
+      <p style="margin-top:12px">Acupressure, breathing and tapping rituals, guided by the Sage. Made in Australia.</p>
     </div>
     <div><h4>Inner Warrior</h4><ul>
       <li><a href="/">Home</a></li><li><a href="/about.html">About us</a></li><li><a href="/support.html">Support and FAQ</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
     <div><h4>Legal</h4><ul>
       <li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/support.html#safety">Safety notes</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
   </div>
-  <div class="legal">&copy; 2026 {CO}. All rights reserved. Inner Warrior is a trademark of {CO}.<br>
+  <div class="legal">&copy; 2026 Inner Warrior. All rights reserved. Inner Warrior is a business name of {CO} (ACN {ACN}), Australia.<br>
   Inner Warrior shares general wellbeing information based on traditional Chinese practice. It is not medical advice and does not diagnose, treat, cure or prevent any condition.</div>
 </div></footer>
 </body>
@@ -75,7 +76,7 @@ def icon(path):
 home = f"""
 <section class="hero"><div class="wrap">
   <div>
-    <div class="eyebrow">A daily ritual app by {CO}</div>
+    <div class="eyebrow">A daily ritual app, made in Australia</div>
     <h1>Awaken your inner warrior.</h1>
     <p class="lede">Inner Warrior turns traditional Chinese acupressure into a few calm minutes a day. The Sage shows you exactly where to press, breathes with you, and tells you the story behind every point.</p>
     <div class="btns"><a class="btn go" href="#how">See how it works</a><a class="btn" href="/contact.html">Get launch news</a></div>
@@ -144,14 +145,14 @@ home = f"""
   <p class="note" style="margin-top:32px;text-align:left">Inner Warrior offers general wellbeing information based on traditional Chinese practice. It is not medical advice and does not diagnose or treat any condition. Some points are traditionally avoided in pregnancy, and the app's Safety check can lock them for you. See our <a href="/support.html#safety">safety notes</a>.</p>
 </div></section>
 """
-page("index.html", "Home", "Inner Warrior turns traditional Chinese acupressure, tapping and breathing into a few calm minutes a day, guided by the Sage. Made in Australia by Holistic Zone Pty Ltd.", home)
+page("index.html", "Home", "Inner Warrior turns traditional Chinese acupressure, tapping and breathing into a few calm minutes a day, guided by the Sage. Made in Australia.", home)
 
 # ---------------- ABOUT ----------------
 about = f"""
-<div class="phead"><div class="wrap narrow"><h1>About us</h1><p>The company behind Inner Warrior.</p></div></div>
+<div class="phead"><div class="wrap narrow"><h1>About us</h1><p>The story and values behind Inner Warrior.</p></div></div>
 <div class="wrap narrow prose">
-  <h2 style="margin-top:0">{CO}</h2>
-  <p>{CO} is an Australian company that creates digital wellbeing products. Our first product is <b>Inner Warrior</b>, a mobile app that brings traditional Chinese acupressure, gentle tapping and slow breathing together into short daily rituals anyone can follow.</p>
+  <h2 style="margin-top:0">Inner Warrior</h2>
+  <p><b>Inner Warrior</b> is an Australian wellbeing app that brings traditional Chinese acupressure, gentle tapping and slow breathing together into short daily rituals anyone can follow.</p>
   <p>We believe self-care should be simple, calm and a little bit magical. Instead of long lessons or complicated charts, Inner Warrior gives you a guide, the Sage, who shows you where to press, breathes with you, and shares the stories that have travelled with each point for centuries.</p>
 
   <h2>What we stand for</h2>
@@ -162,12 +163,11 @@ about = f"""
     <li><b>Honesty.</b> Inner Warrior is a wellbeing companion, not a medical treatment, and we say so clearly.</li>
   </ul>
 
-  <h2>Company details</h2>
+  <h2>Details</h2>
   <dl class="facts">
-    <dt>Legal name</dt><dd>{CO}</dd>
+    <dt>Name</dt><dd>Inner Warrior</dd>
     <dt>Country</dt><dd>Australia</dd>
-    <dt>Product</dt><dd>Inner Warrior (iOS and Android app)</dd>
-    <dt>D-U-N-S number</dt><dd>745342631</dd>
+    <dt>App</dt><dd>Inner Warrior for iPhone and Android</dd>
     <dt>Website</dt><dd><a href="{DOMAIN}">innerwarrior.app</a></dd>
     <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
   </dl>
@@ -176,7 +176,7 @@ about = f"""
   <p>Inner Warrior is in final testing and is coming soon to the Apple App Store and Google Play. If you'd like to hear when it launches, or you're a practitioner, partner or member of the press, we'd love to hear from you at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div>
 """
-page("about.html", "About us", "Holistic Zone Pty Ltd is the Australian company behind Inner Warrior, a daily acupressure, tapping and breathing app.", about)
+page("about.html", "About us", "The story and values behind Inner Warrior, a daily acupressure, tapping and breathing app made in Australia.", about)
 
 # ---------------- SUPPORT ----------------
 faq = [
@@ -226,7 +226,7 @@ contact = f"""
 <div class="wrap narrow prose">
   <div class="grid g2">
     <div class="card"><h3>Email</h3><p><a href="mailto:{EMAIL}" style="font-size:20px;font-weight:700">{EMAIL}</a></p><p style="margin-top:8px">For app support, feedback, partnerships, press and privacy requests.</p></div>
-    <div class="card"><h3>Company</h3><p><b style="color:var(--ink)">{CO}</b><br>Australia<br>D-U-N-S 745342631</p></div>
+    <div class="card"><h3>Who we are</h3><p><b style="color:var(--ink)">Inner Warrior</b><br>Made in Australia</p></div>
   </div>
   <h2>Before you write</h2>
   <ul>
@@ -238,13 +238,13 @@ contact = f"""
   <div class="btns"><a class="btn go" href="mailto:{EMAIL}?subject=Inner%20Warrior">Email us</a></div>
 </div>
 """
-page("contact.html", "Contact", "Contact Holistic Zone Pty Ltd, the team behind Inner Warrior, at hello@innerwarrior.app.", contact)
+page("contact.html", "Contact", "Contact the Inner Warrior team at hello@innerwarrior.app.", contact)
 
 # ---------------- PRIVACY ----------------
 privacy = f"""
 <div class="phead"><div class="wrap narrow"><h1>Privacy policy</h1><p>Last updated {UPDATED}</p></div></div>
 <div class="wrap narrow prose">
-  <p>This policy explains how {CO} ("we", "us") handles information when you use the Inner Warrior app and this website. Inner Warrior is a self-care app made in Australia, and we collect as little as we can. We handle personal information in line with the Australian Privacy Principles in the <i>Privacy Act 1988</i> (Cth).</p>
+  <p>This policy explains how Inner Warrior ("we", "us") handles information when you use the Inner Warrior app and this website. Inner Warrior is a self-care app made in Australia, and we collect as little as we can. We handle personal information in line with the Australian Privacy Principles in the <i>Privacy Act 1988</i> (Cth).</p>
 
   <h2>The short version</h2>
   <ul>
@@ -297,16 +297,17 @@ privacy = f"""
   <p>If we change this policy, we'll update the date at the top of this page and, for significant changes, let you know in the app.</p>
 
   <h2>Contact</h2>
-  <p>{CO}, Australia. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p>Inner Warrior, Australia. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p>Inner Warrior is a business name of {CO} (ACN {ACN}), Australia.</p>
 </div>
 """
-page("privacy.html", "Privacy policy", "How Holistic Zone Pty Ltd handles information in the Inner Warrior app and website.", privacy)
+page("privacy.html", "Privacy policy", "How Inner Warrior handles information in the app and on this website.", privacy)
 
 # ---------------- TERMS ----------------
 terms = f"""
 <div class="phead"><div class="wrap narrow"><h1>Terms of use</h1><p>Last updated {UPDATED}</p></div></div>
 <div class="wrap narrow prose">
-  <p>These terms apply to the Inner Warrior app and this website, provided by {CO} ("we", "us"). By using Inner Warrior you agree to these terms. If you download the app from the Apple App Store or Google Play, that store's terms also apply.</p>
+  <p>These terms apply to the Inner Warrior app and this website, provided by Inner Warrior ("we", "us"). By using Inner Warrior you agree to these terms. If you download the app from the Apple App Store or Google Play, that store's terms also apply.</p>
 
   <h2>1. Wellbeing information, not medical advice</h2>
   <p>Inner Warrior shares general wellbeing information based on traditional Chinese practice, including acupressure, tapping and breathing. It is not medical advice and does not diagnose, treat, cure or prevent any condition. It is not a substitute for care from a doctor or registered health professional. If you are pregnant, have a medical condition or take regular medication, check with your doctor before using acupressure. Stop if anything hurts. Please read our <a href="/support.html#safety">safety notes</a>.</p>
@@ -322,7 +323,7 @@ terms = f"""
   <p>Some features need an optional Premium subscription. Prices are shown in the app before you buy. Subscriptions are billed by Apple or Google and renew automatically at the end of each period unless you cancel at least 24 hours before renewal. You can manage or cancel your subscription in your App Store or Google Play account settings. Refunds are handled by Apple or Google under their policies.</p>
 
   <h2>4. Our content</h2>
-  <p>The Inner Warrior name, logo, the Sage character, artwork, voice recordings, stories and app design belong to {CO} or its licensors and are protected by copyright and trademark law.</p>
+  <p>The Inner Warrior name, logo, the Sage character, artwork, voice recordings, stories and app design belong to us or our licensors and are protected by copyright and trademark law.</p>
 
   <h2>5. Your responsibility</h2>
   <p>You are responsible for how you use the techniques shown in the app. Press gently, skip any point where the skin is broken, swollen or recently injured, and stop if you feel pain or discomfort.</p>
@@ -337,10 +338,11 @@ terms = f"""
   <p>These terms are governed by the laws of Australia.</p>
 
   <h2>9. Contact</h2>
-  <p>{CO}, Australia. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p>Inner Warrior, Australia. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p>Inner Warrior is a business name of {CO} (ACN {ACN}), Australia.</p>
 </div>
 """
-page("terms.html", "Terms of use", "Terms of use for the Inner Warrior app and website by Holistic Zone Pty Ltd.", terms)
+page("terms.html", "Terms of use", "Terms of use for the Inner Warrior app and website.", terms)
 
 # ---------------- 404 ----------------
 page("404.html", "Page not found", "This page could not be found.", """
