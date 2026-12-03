@@ -5,7 +5,7 @@ OUT = sys.argv[1]
 DOMAIN = "https://innerwarrior.app"
 EMAIL = "hello@innerwarrior.app"
 CO = "Holistic Zone Pty Ltd"
-UPDATED = "1 December 2026"
+UPDATED = "3 December 2026"
 GSV = '<meta name="google-site-verification" content="DL-kONFa9h_Uyso3nr-1oJui4wGsS5x409KgvGO_4xs" />\n'
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("support.html", "Support"),
@@ -249,7 +249,7 @@ privacy = f"""
   <h2>The short version</h2>
   <ul>
     <li>Your practice history stays on your phone. We don't receive it.</li>
-    <li>No account and no sign-up. The app doesn't use your camera, location or contacts.</li>
+    <li>No account and no sign-up. The app doesn't use your location or contacts. The camera is used only for the optional Premium calm check, and nothing is recorded or sent.</li>
     <li>Reminders and emails are optional, and you can turn them off at any time.</li>
     <li>We never sell your personal information.</li>
   </ul>
@@ -258,6 +258,7 @@ privacy = f"""
   <ul>
     <li>Your check-ins, ratings, reflections, Warrior Cycles, avatar, element quiz result and Safety check answer are stored in the app on your phone. We don't receive them.</li>
     <li>If you match your avatar's colours from a photo, the photo is read on your phone and is never kept or uploaded.</li>
+    <li>The Premium calm check uses your camera for about 30 seconds to estimate your pulse from tiny colour changes in your face or fingertip. The video is read on your phone, frame by frame, and is never recorded, kept or uploaded. Only the before and after results are saved, on your phone. It is a wellbeing guide, not a medical measurement.</li>
   </ul>
 
   <h2>Reminders</h2>
