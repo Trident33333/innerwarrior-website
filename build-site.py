@@ -249,7 +249,7 @@ privacy = f"""
   <h2>The short version</h2>
   <ul>
     <li>Your practice history stays on your phone. We don't receive it.</li>
-    <li>No account and no sign-up. The app doesn't use your location or contacts. The camera is used only for the optional Premium calm check, and nothing is recorded or sent.</li>
+    <li>No account and no sign-up. The app doesn't use your location or contacts. The camera is used only for the optional calm check (Premium, with one free try), and the video is never recorded or sent.</li>
     <li>Reminders and emails are optional, and you can turn them off at any time.</li>
     <li>We never sell your personal information.</li>
   </ul>
@@ -258,26 +258,28 @@ privacy = f"""
   <ul>
     <li>Your check-ins, ratings, reflections, Warrior Cycles, avatar, element quiz result and Safety check answer are stored in the app on your phone. We don't receive them.</li>
     <li>If you match your avatar's colours from a photo, the photo is read on your phone and is never kept or uploaded.</li>
-    <li>The Premium calm check uses your camera for about 30 seconds to estimate your pulse from tiny colour changes in your face or fingertip. The video is read on your phone, frame by frame, and is never recorded, kept or uploaded. Only the before and after results are saved, on your phone. It is a wellbeing guide, not a medical measurement.</li>
+    <li>The calm check (Premium, with one free try) uses your camera for about 30 seconds to estimate your pulse from tiny colour changes in your face or fingertip. The video is read on your phone, frame by frame, and is never recorded, kept or uploaded. Only the before and after results are saved, on your phone, unless you ask us to email your result to you (see Email below). It is a wellbeing guide, not a medical measurement.</li>
   </ul>
 
   <h2>Reminders</h2>
   <p>If you turn on daily check-ins, the reminders are scheduled by the app on your phone. No reminder details are sent to us or anyone else. Turning reminders off, or blocking notifications in your phone's settings, stops them.</p>
 
   <h2>Email</h2>
-  <p>If you choose to receive our weekly note, we use MailerLite to send it. MailerLite receives your email address. Every email has a one-click unsubscribe link. If you email us directly, we use your address and message only to reply to you.</p>
+  <p>Email is optional. After a calm check, you can tap "Email me my result". We then send your email address and your result as words (Zen, Calmer or Restless, never your pulse) to our email service, which runs on Cloudflare, and the email is delivered by Resend. If you don't tick "Send me reminders and tips", your address is used only for that one email and isn't added to our list.</p>
+  <p>If you tick "Send me reminders and tips", we keep your email address, the date you agreed, and simple practice counts (how many days you practised and whether you have Premium). We use them to send a short weekly note while you're practising, a gentle note if you've been away for a week or more, and the occasional note about Premium. We send at most one email every two days, and stop after two "we miss you" notes until you practise again. We don't keep your calm results. Every email has a one-tap unsubscribe link.</p>
+  <p>If you email us directly, we use your address and message only to reply to you.</p>
 
   <h2>Payments</h2>
   <p>If you subscribe to Inner Warrior Premium, payment is handled by Apple (App Store) or Google (Google Play). We never see or store your card details. We use RevenueCat to check whether your subscription is active so the app can unlock Premium. RevenueCat receives an anonymous app ID and your store purchase records, but not your name, email or card details.</p>
 
   <h2>Health information</h2>
-  <p>Your Safety check (pregnancy) answer stays on your phone and is never sent to us. Inner Warrior offers general wellbeing information only, not medical advice.</p>
+  <p>Your Safety check (pregnancy) answer stays on your phone and is never sent to us. Your calm check result is health information, so it is sent only if you ask us to email it to you, and only as a word, never your pulse. We don't keep it after the email is sent. Inner Warrior offers general wellbeing information only, not medical advice.</p>
 
   <h2>This website</h2>
   <p>This website does not use advertising or tracking cookies and does not ask you for personal information. Our hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability. Fonts are loaded from Google Fonts.</p>
 
   <h2>Who we share information with</h2>
-  <p>We share information only with the service providers named above (Apple, Google, RevenueCat and, if you sign up for emails, MailerLite), and only so they can provide their service to you. Some of these providers store data outside Australia, including in the United States and the European Union. We may also disclose information if required by law. We never sell personal information.</p>
+  <p>We share information only with the service providers named above (Apple, Google, RevenueCat and, if you ask for an email, Cloudflare and Resend), and only so they can provide their service to you. Some of these providers store data outside Australia, including in the United States and the European Union. We may also disclose information if required by law. We never sell personal information.</p>
 
   <h2>Children</h2>
   <p>Inner Warrior is designed for adults 18 and over. It is not directed at children, and we do not knowingly collect personal information from them.</p>
