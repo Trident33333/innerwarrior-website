@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsubscribe | Inner Warrior</title>
+<!--
+  The "Unsubscribe" link in every Inner Warrior email lands here, so emails only link to innerwarrior.app
+  (links to *.workers.dev addresses make spam filters suspicious). The button sends the unsubscribe
+  to the email helper, which stops every email at once and shows a confirmation.
+  Never delete or rename this page: emails already sent point here.
+-->
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<style>
+  body{margin:0;background:#fdf6ec;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1f2328}
+  .card{max-width:460px;margin:60px auto;padding:28px;background:#fff;border-radius:16px;border:1px solid #ece6dc}
+  h1{font-family:Marcellus,Georgia,serif;font-weight:normal;font-size:26px;margin:0 0 12px}
+  p{font-size:16px;line-height:1.55}
+  button{font-size:16px;font-weight:bold;background:#f28a10;color:#141820;border:0;border-radius:12px;padding:13px 22px;cursor:pointer}
+  .soft{font-size:14px;color:#5b636d}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Unsubscribe from Inner Warrior emails?</h1>
+  <p>Tap the button and we'll stop all reminder and tip emails straight away.</p>
+  <form id="f" method="post" action="https://inner-warrior-mail.liovino.workers.dev/unsubscribe">
+    <button type="submit">Unsubscribe</button>
+  </form>
+  <p class="soft">Your practice in the app carries on as before.</p>
+</div>
+<script>
+  // pass the person's private token from this page's link on to the email helper
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var f = document.getElementById('f');
+  f.action = f.action + '?t=' + encodeURIComponent(t);
+</script>
+</body>
+</html>
