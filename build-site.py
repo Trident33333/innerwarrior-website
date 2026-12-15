@@ -7,6 +7,7 @@ EMAIL = "hello@innerwarrior.app"
 CO = "Holistic Zone Pty Ltd"   # legal company: named only in the small print (footer, legal lines, structured data legalName)
 ACN = "631 094 990"
 UPDATED = "3 December 2026"
+PRIVACY_UPDATED = "15 December 2026"
 GSV = '<meta name="google-site-verification" content="DL-kONFa9h_Uyso3nr-1oJui4wGsS5x409KgvGO_4xs" />\n'
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("support.html", "Support"),
@@ -242,7 +243,7 @@ page("contact.html", "Contact", "Contact the Inner Warrior team at hello@innerwa
 
 # ---------------- PRIVACY ----------------
 privacy = f"""
-<div class="phead"><div class="wrap narrow"><h1>Privacy policy</h1><p>Last updated {UPDATED}</p></div></div>
+<div class="phead"><div class="wrap narrow"><h1>Privacy policy</h1><p>Last updated {PRIVACY_UPDATED}</p></div></div>
 <div class="wrap narrow prose">
   <p>This policy explains how Inner Warrior ("we", "us") handles information when you use the Inner Warrior app and this website. Inner Warrior is a self-care app made in Australia, and we collect as little as we can. We handle personal information in line with the Australian Privacy Principles in the <i>Privacy Act 1988</i> (Cth).</p>
 
@@ -268,6 +269,9 @@ privacy = f"""
   <p>Email is optional. After a calm check, you can tap "Email me my result". We then send your email address and your result as words (Zen, Calmer or Restless, never your pulse) to our email service, which runs on Cloudflare, and the email is delivered by Resend. If you don't tick "Send me reminders and tips", your address is used only for that one email and isn't added to our list.</p>
   <p>If you tick "Send me reminders and tips", we keep your email address, the date you agreed, and simple practice counts (how many days you practised and whether you have Premium). We use them to send a short weekly note while you're practising, a gentle note if you've been away for a week or more, and the occasional note about Premium. We send at most one email every two days, and stop after two "we miss you" notes until you practise again. We don't keep your calm results. Every email has a one-tap unsubscribe link.</p>
   <p>If you email us directly, we use your address and message only to reply to you.</p>
+
+  <h2>Giveaways</h2>
+  <p>If you enter a free Inner Warrior giveaway on this website, we keep your first name, email address, state or territory, the link to your entry post, the date you entered, and how many friends entered through your referral link, to run the draw, contact winners and post prizes. Entries are stored by our email service on Cloudflare, and your "You're in the draw" email is delivered by Resend. If you win, we ask for a postal address by email so we can send your prize. We delete giveaway entries within 3 months after the draw, except winners' details, which we keep as long as the law requires for trade promotions. Ticking "Also send me Inner Warrior tips and news" is optional and makes no difference to the draw.</p>
 
   <h2>Payments</h2>
   <p>If you subscribe to Inner Warrior Premium, payment is handled by Apple (App Store) or Google (Google Play). We never see or store your card details. We use RevenueCat to check whether your subscription is active so the app can unlock Premium. RevenueCat receives an anonymous app ID and your store purchase records, but not your name, email or card details.</p>

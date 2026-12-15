@@ -1,0 +1,18 @@
+name: Site check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plaque and Sage QR pages still exist, no home address, giveaway rules
+        run: python3 check-site.py
+      - name: Pages match the builders
+        run: |
+          mkdir -p /tmp/site && python3 build-site.py /tmp/site
+          for f in index about contact privacy support terms 404; do cmp "/tmp/site/$f.html" "$f.html"; done
+          python3 make-plaques.py /tmp/site >/dev/null
+          for d in /tmp/site/w/*/; do n=$(basename "$d"); cmp "$d/index.html" "w/$n/index.html"; done
