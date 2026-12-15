@@ -1,0 +1,7 @@
+body{margin:0;background:#fdf6ec;font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1f2328;text-align:center}
+.card{max-width:460px;margin:48px auto;padding:28px;background:#fff;border-radius:16px;border:1px solid #ece6dc}
+.card img{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto 18px;display:block}
+.no{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b85f00;margin:0 0 8px}
+h1{font-family:Marcellus,Georgia,serif;font-weight:normal;font-size:26px;line-height:1.2;margin:0 0 12px}
+p{font-size:16px;line-height:1.55}
+.btn{display:inline-block;font-weight:bold;background:#f28a10;color:#141820;border-radius:12px;padding:13px 22px;text-decoration:none}

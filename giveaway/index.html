@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Win a Sage figurine | Inner Warrior</title>
+<!--
+  Free giveaway: 10 hand-printed Sage figurines. Entries go to the email helper (POST /giveaway), which stores them
+  and emails a "You're in the draw" note. FREE TO ENTER: never ask for or reward a purchase here (Google Play policy
+  and Australian trade promotion rules).
+
+  Entry rules (Maria, Dec 2026): post with the Sage on Instagram or TikTok, tag the brand handle (set it in #handle below),
+  #InnerWarriorSage and one friend, then paste the post link here. Never ask for follows or likes, and never Facebook entries.
+  Each entrant gets a referral link: 1 bonus entry per friend who enters through it, up to 5.
+
+  To open the giveaway (only once Maria has approved the terms and the virtual office address is in them):
+    1. publish the terms at /giveaway/terms/
+    2. set OPEN = true below
+    3. set GIVEAWAY_OPEN to "1" (and the start and end dates) in the email helper (mail/wrangler.jsonc)
+  The helper refuses entries outside its dates even if this page is open.
+-->
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/w/plaque.css">
+<style>
+  .card{text-align:left}
+  .card img{margin-bottom:14px}
+  h1,.no,.lead{text-align:center}
+  label{display:block;font-size:15px;font-weight:600;margin:14px 0 6px}
+  input[type=text],input[type=email],input[type=url],select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d9d1c4;border-radius:10px;background:#fff}
+  .tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0}
+  .tick input{margin-top:4px;width:18px;height:18px;flex:none}
+  button{font:inherit;font-size:16px;font-weight:bold;background:#f28a10;color:#141820;border:0;border-radius:12px;padding:13px 22px;cursor:pointer;width:100%;margin-top:10px}
+  button:disabled{opacity:.6}
+  .soft{font-size:14px;color:#5b636d}
+  ol{padding-left:22px;margin:0 0 6px} li{margin:4px 0}
+  .msg{font-weight:600;text-align:center}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="/img/sage-float.jpg" width="240" height="240" alt="The Sage floating cross-legged in meditation">
+  <p class="no">Free giveaway</p>
+  <h1>Win your own Sage</h1>
+  <p class="lead">Ten hand-printed Sage figurines, each with a QR code that brings him to life. Free to enter. No purchase needed.</p>
+
+  <div id="how" hidden>
+    <p><b>How to enter</b></p>
+    <ol>
+      <li>Post a photo or video with the Sage on Instagram or TikTok.</li>
+      <li>Tag <b id="handle">@innerwarrior</b>, add <b>#InnerWarriorSage</b> and tag one friend.</li>
+      <li>Paste the link to your post below.</li>
+    </ol>
+  </div>
+
+  <div id="closed">
+    <p class="msg">The giveaway opens soon.</p>
+    <p class="soft" style="text-align:center">Inner Warrior is coming to Google Play. <a href="/">See what it is</a>.</p>
+  </div>
+
+  <form id="f" hidden novalidate>
+    <label for="name">First name</label>
+    <input id="name" name="name" type="text" autocomplete="given-name" maxlength="60" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="state">State or territory</label>
+    <select id="state" name="state" required>
+      <option value="">Choose…</option>
+      <option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option>
+      <option>SA</option><option>TAS</option><option>VIC</option><option>WA</option>
+    </select>
+    <label for="post">Link to your Instagram or TikTok post</label>
+    <input id="post" name="post" type="url" inputmode="url" placeholder="https://www.instagram.com/p/…" maxlength="300" required>
+    <label class="tick"><input type="checkbox" id="adult" required> <span>I'm 18 or older and live in Australia.</span></label>
+    <label class="tick"><input type="checkbox" id="agree" required> <span>I agree to the <a href="/giveaway/terms/" target="_blank">giveaway terms</a>.</span></label>
+    <label class="tick"><input type="checkbox" id="tips"> <span>Also send me Inner Warrior tips and news (optional, unsubscribe any time). It makes no difference to the draw.</span></label>
+    <button type="submit" id="go">Enter the draw</button>
+    <p class="msg" id="out" role="status" aria-live="polite"></p>
+    <p class="soft">One entry per person. Buying anything does not give extra entries or better odds. Instagram, TikTok, Meta, Google and Apple do not sponsor, run or endorse this giveaway. Run by Holistic Zone Pty Ltd (ACN 631 094 990), trading as Inner Warrior. <a href="/privacy.html">Privacy</a></p>
+  </form>
+</div>
+<script>
+  var OPEN = false;   // see the note at the top of this file before changing
+  var API = 'https://inner-warrior-mail.liovino.workers.dev/giveaway';
+
+  var f = document.getElementById('f'), out = document.getElementById('out'), go = document.getElementById('go');
+  if (OPEN) { f.hidden = false; document.getElementById('how').hidden = false; document.getElementById('closed').hidden = true; }
+  var REF = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
+  var SAY = {
+    bad_name: 'Please add your first name.', bad_email: 'That email doesn\'t look right.', bad_state: 'Please choose your state or territory.',
+    not_eligible: 'Please tick both boxes to enter.', bad_post: 'Please paste the full link to your Instagram or TikTok post (starting with https://).',
+    post_used: 'That post has already been used to enter. Each person needs their own post.', closed: 'The giveaway isn\'t open right now.', slow_down: 'Too many tries. Please wait a little and try again.'
+  };
+  function done(j) {
+    var link = 'https://innerwarrior.app/giveaway/?ref=' + j.ref;
+    f.innerHTML = '<p class="msg">' + (j.already ? 'You\'re already in the draw. Good luck!' : 'You\'re in the draw. Good luck!') + '</p>' +
+      (j.already ? '' : '<p style="text-align:center">We\'ve emailed you a confirmation. Winners are drawn after the giveaway closes and told by email.</p>') +
+      '<p><b>Get up to 5 bonus entries.</b> Share your own link. Each friend who enters through it gives you 1 more entry.</p>' +
+      '<input type="text" id="mine" readonly value="' + link + '"><button type="button" id="share">Share my link</button>';
+    document.getElementById('share').onclick = function () {
+      if (navigator.share) { navigator.share({ title: 'Win a Sage figurine', text: 'Free giveaway: win a hand-printed Sage figurine from Inner Warrior', url: link }).catch(function () {}); return; }
+      var m = document.getElementById('mine'); m.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { document.getElementById('share').textContent = 'Link copied'; },
+        function () { document.execCommand('copy'); document.getElementById('share').textContent = 'Link copied'; });
+    };
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = { name: f.name.value.trim(), email: f.email.value.trim(), state: f.state.value, post: f.post.value.trim(), ref: REF,
+              adult: document.getElementById('adult').checked, agree: document.getElementById('agree').checked, tips: document.getElementById('tips').checked };
+    if (!d.adult || !d.agree) { out.textContent = SAY.not_eligible; return; }
+    go.disabled = true; out.textContent = 'Sending…';
+    fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j.ok) { done(j); return; }
+        out.textContent = SAY[j.error] || 'Something went wrong. Please try again in a minute.'; go.disabled = false;
+      })
+      .catch(function () { out.textContent = 'Couldn\'t connect. Please check your internet and try again.'; go.disabled = false; });
+  });
+</script>
+</body>
+</html>
